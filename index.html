@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geodetický průvodce stavbou — zdarma pro stavebníky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+:root{
+  --ink:#1A1810;
+  --ink2:#2E2C22;
+  --ink3:#4A4840;
+  --sand:#F5F0E8;
+  --sand2:#EDE8DC;
+  --sand3:#E0D8C8;
+  --cream:#FDFAF4;
+  --gold:#8B6914;
+  --gold-light:#C4970A;
+  --gold-bg:#FDF3D8;
+  --green:#1B5E3B;
+  --green-bg:#EAF4EE;
+  --red:#8B1A1A;
+  --red-bg:#FAF0F0;
+  --white:#FFFFFF;
+  --font-display:'Fraunces',serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+}
+
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  background:var(--ink);
+  color:var(--sand);
+  padding:11px 40px;
+  text-align:center;
+  font-size:13px;
+  letter-spacing:0.04em;
+}
+.topbar strong{color:#C4970A;}
+
+/* ===== HERO ===== */
+.hero{
+  background:var(--ink);
+  position:relative;
+  overflow:hidden;
+  padding:80px 40px 0;
+}
+
+.hero-pattern{
+  position:absolute;
+  inset:0;
+  opacity:0.04;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.5) 39px, rgba(255,255,255,0.5) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.5) 39px, rgba(255,255,255,0.5) 40px);
+}
+
+.hero-inner{
+  max-width:1080px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:60px;
+  align-items:end;
+  position:relative;
+  z-index:2;
+}
+
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(196,151,10,0.15);
+  border:1px solid rgba(196,151,10,0.3);
+  color:#C4970A;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  padding:5px 13px;
+  border-radius:20px;
+  margin-bottom:24px;
+}
+
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(44px,5.5vw,72px);
+  line-height:1.05;
+  font-weight:700;
+  color:var(--sand);
+  margin-bottom:10px;
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:400;
+  color:#C4970A;
+}
+
+.hero-sub{
+  font-size:18px;
+  color:rgba(245,240,232,0.65);
+  line-height:1.6;
+  margin-bottom:36px;
+  max-width:520px;
+  font-weight:300;
+}
+
+/* WHAT YOU GET FREE */
+.free-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:40px;
+}
+.free-item{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:15px;
+  color:rgba(245,240,232,0.85);
+  line-height:1.5;
+}
+.free-check{
+  width:22px;height:22px;min-width:22px;
+  background:rgba(196,151,10,0.2);
+  border:1px solid rgba(196,151,10,0.4);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+.free-check svg{color:#C4970A;}
+
+.hero-cta-note{
+  font-size:13px;
+  color:rgba(245,240,232,0.4);
+  margin-top:12px;
+}
+
+/* FORM CARD — floating */
+.form-card{
+  background:var(--white);
+  border-radius:16px 16px 0 0;
+  padding:36px 32px 40px;
+  position:relative;
+  box-shadow:0 -8px 40px rgba(0,0,0,0.2);
+}
+.form-card::before{
+  content:'';
+  position:absolute;
+  top:-1px;left:30px;right:30px;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#C4970A,transparent);
+  border-radius:2px;
+}
+
+.fc-eyebrow{
+  font-size:11px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;
+}
+.fc-title{
+  font-family:var(--font-display);
+  font-size:24px;font-weight:700;
+  color:var(--ink);margin-bottom:4px;line-height:1.2;
+}
+.fc-sub{
+  font-size:13px;color:var(--ink3);
+  margin-bottom:22px;line-height:1.5;
+}
+
+.fg{margin-bottom:12px;}
+.fg label{
+  display:block;font-size:11px;font-weight:600;
+  letter-spacing:0.07em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:5px;
+}
+.fg input,.fg select{
+  width:100%;
+  background:var(--sand);
+  border:1px solid var(--sand3);
+  border-radius:8px;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:15px;
+  padding:11px 14px;
+  outline:none;
+  transition:border-color 0.2s;
+  -webkit-appearance:none;
+}
+.fg input:focus,.fg select:focus{border-color:var(--gold-light);}
+.fg select option{background:var(--white);}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+.btn-form{
+  width:100%;
+  background:var(--ink);
+  color:var(--sand);
+  font-family:var(--font-body);
+  font-size:16px;font-weight:600;
+  padding:16px;border-radius:8px;
+  border:none;cursor:pointer;
+  margin-top:6px;
+  transition:all 0.2s;
+  letter-spacing:0.01em;
+}
+.btn-form:hover{
+  background:var(--ink2);
+  transform:translateY(-1px);
+}
+
+.form-note{
+  font-size:11px;color:var(--ink3);
+  text-align:center;margin-top:10px;line-height:1.5;
+}
+
+.live-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--sand);border-radius:7px;
+  padding:8px 12px;margin-bottom:18px;
+  font-size:12px;color:var(--ink3);
+}
+.live-dot{width:7px;height:7px;background:#22C55E;border-radius:50%;flex-shrink:0;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.live-pill strong{color:var(--ink);}
+
+/* ===== JOURNEY SECTION ===== */
+.journey{
+  background:var(--cream);
+  padding:90px 40px;
+}
+.sec-inner{max-width:1080px;margin:0 auto;}
+
+.sec-label{
+  font-size:11px;font-weight:600;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+.sec-title{
+  font-family:var(--font-display);
+  font-size:clamp(34px,4.5vw,54px);
+  line-height:1.05;font-weight:700;
+  color:var(--ink);margin-bottom:16px;
+}
+.sec-title em{font-style:italic;font-weight:400;color:var(--gold);}
+.sec-intro{
+  font-size:17px;color:var(--ink3);
+  max-width:580px;line-height:1.7;margin-bottom:56px;
+  font-weight:300;
+}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:0;}
+
+.timeline::before{
+  content:'';
+  position:absolute;
+  left:27px;top:28px;bottom:28px;
+  width:2px;
+  background:linear-gradient(180deg,var(--gold-light),var(--sand3));
+}
+
+.tl-item{
+  display:grid;
+  grid-template-columns:56px 1fr;
+  gap:24px;
+  margin-bottom:32px;
+  position:relative;
+  align-items:start;
+}
+
+.tl-num{
+  width:56px;height:56px;
+  background:var(--white);
+  border:2px solid var(--sand3);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);
+  font-size:22px;font-weight:700;
+  color:var(--ink3);
+  flex-shrink:0;
+  position:relative;
+  z-index:1;
+  transition:all 0.2s;
+}
+
+.tl-item:hover .tl-num{
+  border-color:var(--gold-light);
+  color:var(--gold);
+}
+
+.tl-card{
+  background:var(--white);
+  border:1px solid var(--sand3);
+  border-radius:12px;
+  padding:24px 28px;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.tl-item:hover .tl-card{
+  border-color:rgba(139,105,20,0.3);
+  transform:translateX(4px);
+}
+
+.tl-phase{
+  font-size:10px;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;
+}
+.tl-title{
+  font-family:var(--font-display);
+  font-size:20px;font-weight:600;
+  color:var(--ink);margin-bottom:8px;
+}
+.tl-desc{
+  font-size:14px;color:var(--ink3);
+  line-height:1.65;margin-bottom:14px;
+}
+
+.tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.tl-tag{
+  font-size:11px;font-weight:500;
+  padding:3px 10px;border-radius:20px;
+  background:var(--sand);color:var(--ink3);
+  border:1px solid var(--sand3);
+}
+.tl-tag.highlight{
+  background:var(--gold-bg);
+  color:var(--gold);
+  border-color:rgba(139,105,20,0.2);
+}
+
+.tl-warning{
+  display:flex;align-items:flex-start;gap:8px;
+  background:var(--red-bg);
+  border-left:3px solid var(--red);
+  border-radius:0 6px 6px 0;
+  padding:10px 12px;
+  font-size:13px;color:#6B1A1A;
+  line-height:1.5;
+}
+.tl-warning svg{flex-shrink:0;margin-top:1px;color:var(--red);}
+
+/* ===== PROBLEM SECTION ===== */
+.problem-section{
+  background:var(--ink);
+  padding:80px 40px;
+}
+.problem-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:48px;
+}
+.prob-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:12px;
+  padding:28px 24px;
+  transition:border-color 0.2s;
+}
+.prob-card:hover{border-color:rgba(196,151,10,0.3);}
+
+.prob-icon{
+  width:44px;height:44px;
+  background:rgba(139,26,26,0.15);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  color:#D07070;margin-bottom:16px;
+}
+.prob-card h3{
+  font-family:var(--font-display);
+  font-size:18px;color:var(--sand);
+  margin-bottom:10px;line-height:1.2;
+}
+.prob-card p{font-size:13px;color:rgba(245,240,232,0.5);line-height:1.65;}
+.prob-card p strong{color:rgba(245,240,232,0.75);}
+
+/* ===== PRICE SECTION ===== */
+.price-section{
+  background:var(--sand2);
+  padding:80px 40px;
+  border-top:1px solid var(--sand3);
+  border-bottom:1px solid var(--sand3);
+}
+.price-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:48px;
+}
+.price-card{
+  background:var(--white);
+  border:1px solid var(--sand3);
+  border-radius:12px;
+  overflow:hidden;
+  transition:transform 0.2s,border-color 0.2s;
+}
+.price-card:hover{transform:translateY(-3px);border-color:rgba(139,105,20,0.3);}
+
+.pc-header{
+  background:var(--sand);
+  padding:18px 22px;
+  font-size:11px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--gold);
+}
+.pc-body{padding:22px;}
+.pc-service{
+  font-family:var(--font-display);
+  font-size:18px;font-weight:600;
+  color:var(--ink);margin-bottom:8px;
+}
+.pc-desc{font-size:13px;color:var(--ink3);line-height:1.6;margin-bottom:16px;}
+.pc-price{
+  font-family:var(--font-display);
+  font-size:32px;font-weight:700;
+  color:var(--ink);line-height:1;
+}
+.pc-price span{font-size:16px;color:var(--ink3);font-weight:400;}
+.pc-note{font-size:11px;color:var(--ink3);margin-top:4px;}
+
+/* ===== SOCIAL PROOF ===== */
+.proof-section{
+  background:var(--cream);
+  padding:80px 40px;
+}
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:48px;
+}
+.rev-card{
+  background:var(--white);
+  border:1px solid var(--sand3);
+  border-radius:12px;
+  padding:24px;
+  transition:border-color 0.2s;
+}
+.rev-card:hover{border-color:rgba(139,105,20,0.25);}
+.rev-stars{display:flex;gap:2px;margin-bottom:12px;}
+.rev-stars span{color:#C4970A;font-size:14px;}
+.rev-text{
+  font-family:var(--font-display);
+  font-style:italic;font-size:15px;
+  color:var(--ink2);line-height:1.65;
+  margin-bottom:18px;
+}
+.rev-author{display:flex;align-items:center;gap:10px;}
+.rev-avatar{
+  width:36px;height:36px;
+  background:var(--sand2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:15px;
+  color:var(--gold);flex-shrink:0;
+}
+.rev-name{font-size:13px;font-weight:600;color:var(--ink);}
+.rev-loc{font-size:11px;color:var(--ink3);}
+
+/* ===== FAQ ===== */
+.faq-section{
+  background:var(--sand2);
+  padding:80px 40px;
+}
+.faq-list{margin-top:40px;display:flex;flex-direction:column;gap:8px;}
+.faq-item{
+  background:var(--white);
+  border:1px solid var(--sand3);
+  border-radius:10px;overflow:hidden;
+}
+.faq-q{
+  width:100%;background:none;border:none;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:15px;font-weight:500;
+  padding:18px 22px;
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;text-align:left;gap:16px;
+  transition:color 0.2s;
+}
+.faq-q:hover{color:var(--gold);}
+.faq-chev{flex-shrink:0;width:18px;height:18px;color:var(--gold);transition:transform 0.3s;}
+.faq-item.open .faq-chev{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-a-in{
+  padding:0 22px 18px;
+  border-top:1px solid var(--sand3);
+  padding-top:14px;
+  font-size:14px;color:var(--ink3);line-height:1.7;
+}
+
+/* ===== FINAL CTA ===== */
+.final-section{
+  background:var(--ink);
+  padding:90px 40px;
+  text-align:center;
+}
+.final-inner{max-width:680px;margin:0 auto;}
+.final-eyebrow{
+  font-size:11px;font-weight:600;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:#C4970A;margin-bottom:16px;
+}
+.final-inner h2{
+  font-family:var(--font-display);
+  font-size:clamp(36px,5vw,58px);
+  line-height:1.05;font-weight:700;
+  color:var(--sand);margin-bottom:16px;
+}
+.final-inner h2 em{font-style:italic;font-weight:400;color:#C4970A;}
+.final-inner p{
+  font-size:17px;color:rgba(245,240,232,0.6);
+  line-height:1.7;margin-bottom:40px;font-weight:300;
+}
+.btn-final{
+  display:inline-flex;
+  align-items:center;justify-content:center;
+  gap:10px;
+  background:var(--sand);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:17px;font-weight:600;
+  padding:20px 52px;border-radius:8px;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all 0.2s;
+  margin-bottom:16px;
+}
+.btn-final:hover{
+  background:var(--white);
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+.final-micros{
+  display:flex;justify-content:center;
+  gap:20px;flex-wrap:wrap;margin-top:10px;
+}
+.final-micro{
+  display:flex;align-items:center;gap:6px;
+  font-size:12px;color:rgba(245,240,232,0.4);
+}
+.final-micro svg{color:#C4970A;}
+
+/* FOOTER */
+footer{
+  background:#0A0A08;
+  border-top:1px solid rgba(255,255,255,0.04);
+  padding:28px 40px;
+}
+.footer-in{
+  max-width:1080px;margin:0 auto;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
+}
+.footer-brand{
+  font-family:var(--font-display);
+  font-size:18px;letter-spacing:0.06em;color:#C4970A;
+}
+.footer-info{font-size:12px;color:rgba(245,240,232,0.3);line-height:1.5;}
+.footer-info a{color:#C4970A;text-decoration:none;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero{padding:70px 24px 0;}
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .problem-grid,.price-grid,.reviews-grid{grid-template-columns:1fr;}
+  .timeline::before{left:23px;}
+  .tl-item{grid-template-columns:48px 1fr;gap:16px;}
+  .tl-num{width:48px;height:48px;font-size:18px;}
+  .journey,.problem-section,.price-section,.proof-section,.faq-section,.final-section{padding-left:24px;padding-right:24px;}
+  footer{padding:24px;}
+}
+@media(max-width:560px){
+  .fg-row{grid-template-columns:1fr;}
+  .topbar{padding:10px 16px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  Geodetické chyby jsou jedny z nejdražších na stavbě — <strong>zjistěte co vás čeká dřív než nastane problém</strong>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Program zdarma pro stavebníky</div>
+      <h1>Koupili jste pozemek<br>a plánujete stavět?<br><em>Geodetické práce jsou jedna<br>z věcí, které když přeskočíte,<br>zastaví vám celou stavbu.</em></h1>
+
+      <p class="hero-sub">Proto jsme vytvořili program <strong style="color:var(--sand);font-weight:600;">PRŮVODCE STAVBOU</strong>, ve kterém vám ZDARMA ukážeme co, kdy a proč u geodeta řešit — aby vaše stavba proběhla bez zdržení a kolaudace bez překvapení.</p>
+
+      <p style="font-size:15px;color:rgba(245,240,232,0.7);margin-bottom:16px;font-weight:500;">Získejte průvodce, který vám zajistí:</p>
+
+      <ul class="free-list">
+        <li class="free-item">
+          <div class="free-check"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          přesné zaměření pozemku jako podklad pro projektanta
+        </li>
+        <li class="free-item">
+          <div class="free-check"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          správné vytyčení stavby před výkopy — dům stojí tam kde má
+        </li>
+        <li class="free-item">
+          <div class="free-check"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          geometrický plán připravený včas pro kolaudaci
+        </li>
+        <li class="free-item">
+          <div class="free-check"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          orientační ceny pro každou fázi — bez překvapení na faktuře
+        </li>
+        <li class="free-item">
+          <div class="free-check"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          konzultaci přesně pro vaši fázi stavby — víte co teď řešit
+        </li>
+      </ul>
+
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:28px;">
+        <p style="font-size:14px;color:rgba(245,240,232,0.5);">✗ Bez závazku.</p>
+        <p style="font-size:14px;color:rgba(245,240,232,0.5);">✗ Bez překvapení na poslední chvíli.</p>
+        <p style="font-size:14px;color:rgba(245,240,232,0.5);">✗ Bez zdržení při kolaudaci.</p>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-card">
+      <div class="live-pill">
+        <div class="live-dot"></div>
+        <strong>Dnes se zapojilo 6 stavebníků</strong> &nbsp;·&nbsp; Naposledy z Brna
+      </div>
+      <div class="fc-eyebrow">Geodetický průvodce stavbou</div>
+      <div class="fc-title">Zapojit se zdarma</div>
+      <div class="fc-sub">Řeknete nám kde ve stavbě jste — my vám řekneme co přesně teď potřebujete řešit.</div>
+
+      <div class="fg-row">
+        <div class="fg">
+          <label>Jméno *</label>
+          <input type="text" placeholder="Jan Novák">
+        </div>
+        <div class="fg">
+          <label>Telefon *</label>
+          <input type="tel" placeholder="+420 777 000 000">
+        </div>
+      </div>
+      <div class="fg">
+        <label>Fáze stavby *</label>
+        <select>
+          <option value="">Kde teď jste?</option>
+          <option>Mám pozemek, ještě nemám projekt</option>
+          <option>Mám projekt, chystám výkopy</option>
+          <option>Výkopy a základová deska</option>
+          <option>Hrubá stavba probíhá</option>
+          <option>Dokončovací práce, blíží se kolaudace</option>
+          <option>Řeším sousedský spor / hranice pozemku</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Kraj / město</label>
+        <input type="text" placeholder="Praha, Brno, Jihočeský kraj...">
+      </div>
+      <button class="btn-form">Chci průvodce a konzultaci zdarma →</button>
+      <div class="form-note">Odesláním souhlasíte se zpracováním osobních údajů (GDPR).<br>Do 24 hodin vás kontaktujeme.</div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY — TIMELINE -->
+<section class="journey">
+  <div class="sec-inner">
+    <div class="sec-label">Geodet na každé fázi stavby</div>
+    <h2 class="sec-title">5 momentů kdy geodeta<br><em>nesmíte přeskočit</em></h2>
+    <p class="sec-intro">Každá fáze stavby má svůj geodetický úkon — a pokud ho přeskočíte nebo uděláte pozdě, zdržíte celou stavbu. Tady je přehled co a kdy.</p>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-num">1</div>
+        <div class="tl-card">
+          <div class="tl-phase">Před projektem</div>
+          <div class="tl-title">Zaměření pozemku — výškopis a polohopis</div>
+          <div class="tl-desc">Projektant potřebuje přesný výškopis a polohopis pozemku. Bez toho navrhuje dům naslepo — nezná skutečné sklony terénu, polohu sítí ani přesné hranice. Výsledek? Projekt neodpovídá realitě.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Polohopis</span>
+            <span class="tl-tag">Výškopis</span>
+            <span class="tl-tag highlight">Povinný podklad pro projektanta</span>
+          </div>
+          <div class="tl-warning">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            Projektanti často pracují s katastrální mapou místo se zaměřením. Rozdíl může být desítky centimetrů — a dům pak nestojí kde má.
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-num">2</div>
+        <div class="tl-card">
+          <div class="tl-phase">Před výkopy</div>
+          <div class="tl-title">Vytyčení stavby v terénu</div>
+          <div class="tl-desc">Geodet fyzicky vyznačí v terénu kde přesně bude dům stát — rohy, výšky, osy. Bez toho kopete na odhadovaném místě. I malá odchylka může znamenat, že stavba je přes hranici pozemku nebo nesedí na projektu.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Vytyčení rohů</span>
+            <span class="tl-tag">Výškové body</span>
+            <span class="tl-tag highlight">Povinné před zahájením výkopů</span>
+          </div>
+          <div class="tl-warning">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            Stavba přes hranici pozemku = sousedský spor + nutná demolice. Soudní spor trvá průměrně 5 let.
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-num">3</div>
+        <div class="tl-card">
+          <div class="tl-phase">Po betonáži základové desky</div>
+          <div class="tl-title">Zaměření skutečného provedení základů</div>
+          <div class="tl-desc">Po betonáži geodet zaměří skutečnou polohu a výšku základové desky. Statik a projektant potřebují potvrdit, že základy sedí s projektem. Pokud ne — lépe to vědět teď než při kolaudaci.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Zaměření desky</span>
+            <span class="tl-tag">Skutečné provedení</span>
+            <span class="tl-tag highlight">Podklad pro statika</span>
+          </div>
+          <div class="tl-warning">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            Odchylka základů zjištěná až při kolaudaci = zdražení stavby a zdržení o měsíce.
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-num">4</div>
+        <div class="tl-card">
+          <div class="tl-phase">Hrubá stavba</div>
+          <div class="tl-title">Kontrolní zaměření a sledování svislosti</div>
+          <div class="tl-desc">Během stavby geodet kontroluje svislost zdí, výšky stropů a polohu otvorů. Malé odchylky se v průběhu stavby kumulují — včasná kontrola je levnější než oprava hotového.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Svislost konstrukcí</span>
+            <span class="tl-tag">Výšky stropů</span>
+            <span class="tl-tag">Poloha otvorů</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-num">5</div>
+        <div class="tl-card">
+          <div class="tl-phase">Kolaudace</div>
+          <div class="tl-title">Geometrický plán skutečného provedení</div>
+          <div class="tl-desc">Bez geometrického plánu skutečného provedení nelze zapsat stavbu do katastru nemovitostí. Bez zápisu do katastru nezkolaudujete. Toto je povinný dokument — a zpracovat ho může pouze úředně oprávněný zeměměřický inženýr.</div>
+          <div class="tl-tags">
+            <span class="tl-tag highlight">Povinné pro kolaudaci</span>
+            <span class="tl-tag highlight">Zápis do katastru</span>
+          </div>
+          <div class="tl-warning">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            Geometrický plán musí vyhotovit oprávněný zeměměřický inženýr evidovaný u ČÚZK. Bez tohoto dokladu kolaudace neproběhne.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section class="problem-section">
+  <div class="sec-inner">
+    <div class="sec-label" style="color:#C4970A;">Co se stane když to přeskočíte</div>
+    <h2 class="sec-title" style="color:var(--sand);">Tři nejdražší chyby<br><em>stavebníků</em></h2>
+    <div class="problem-grid">
+      <div class="prob-card">
+        <div class="prob-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Dům stojí přes hranici pozemku</h3>
+        <p>Bez přesného vytyčení stavby v terénu hrozí, že základy nebo zeď zasahuje na sousedův pozemek. <strong>Soud, demolice, roky stresu.</strong> Stačí jedno zaměření předem.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <h3>Kolaudace se zastaví na geometrickém plánu</h3>
+        <p>Stavebník přijde na kolaudaci bez geometrického plánu nebo s neplatným dokumentem. <strong>Zdržení o měsíce, extra náklady,</strong> stres v nejhorší chvíli celé stavby.</p>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 11v6M9 14l3 3 3-3"/></svg>
+        </div>
+        <h3>Projekt neodpovídá skutečnosti</h3>
+        <p>Projektant pracoval bez přesného zaměření. Dům je navržen na nesprávné výšce nebo poloze. <strong>Vychází se to až při realizaci</strong> — a přizpůsobení stojí peníze i čas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="price-section">
+  <div class="sec-inner">
+    <div class="sec-label">Orientační ceny</div>
+    <h2 class="sec-title">Kolik geodet stojí<br><em>při stavbě domu</em></h2>
+    <p class="sec-intro" style="margin-bottom:0;">Přesná cena závisí na velikosti pozemku, složitosti terénu a lokalitě. Toto jsou orientační hodnoty pro běžný rodinný dům — po zapojení do průvodce dostanete nabídku na míru.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="pc-header">Fáze 1 — Před projektem</div>
+        <div class="pc-body">
+          <div class="pc-service">Zaměření pozemku</div>
+          <div class="pc-desc">Polohopis a výškopis pro projektanta. Základní podklad pro celý projekt.</div>
+          <div class="pc-price">7 000 <span>— 15 000 Kč</span></div>
+          <div class="pc-note">Závisí na velikosti a členitosti pozemku</div>
+        </div>
+      </div>
+      <div class="price-card">
+        <div class="pc-header">Fáze 2 — Výkopy</div>
+        <div class="pc-body">
+          <div class="pc-service">Vytyčení stavby</div>
+          <div class="pc-desc">Fyzické vyznačení polohy a výšek domu v terénu před zahájením výkopů.</div>
+          <div class="pc-price">5 000 <span>— 10 000 Kč</span></div>
+          <div class="pc-note">Závisí na složitosti objektu</div>
+        </div>
+      </div>
+      <div class="price-card">
+        <div class="pc-header">Fáze 5 — Kolaudace</div>
+        <div class="pc-body">
+          <div class="pc-service">Geometrický plán</div>
+          <div class="pc-desc">Povinný dokument pro zápis do katastru a kolaudaci. Bez něj to nejde.</div>
+          <div class="pc-price">8 000 <span>— 18 000 Kč</span></div>
+          <div class="pc-note">Závisí na velikosti objektu a složitosti</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="proof-section">
+  <div class="sec-inner">
+    <div class="sec-label">Zkušenosti stavebníků</div>
+    <h2 class="sec-title">Co říkají ti, kteří<br><em>stavbou prošli</em></h2>
+    <div class="reviews-grid">
+      <div class="rev-card">
+        <div class="rev-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="rev-text">„Nevěděl jsem, že geodet přijede celkem čtyřikrát. Díky průvodci jsem byl připravený a žádné překvapení mě nezaskočilo. Doporučuju každému stavebníkovi."</p>
+        <div class="rev-author">
+          <div class="rev-avatar">M</div>
+          <div>
+            <div class="rev-name">Miroslav K.</div>
+            <div class="rev-loc">Jihomoravský kraj</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="rev-text">„Projektant chtěl jít bez zaměření pozemku. Geodet zjistil, že katastrální mapa se liší od reality o 40 cm. Bez toho by náš dům stál přes hranici."</p>
+        <div class="rev-author">
+          <div class="rev-avatar">P</div>
+          <div>
+            <div class="rev-name">Pavel a Lenka D.</div>
+            <div class="rev-loc">Středočeský kraj</div>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="rev-text">„Geometrický plán jsem řešil na poslední chvíli a málem odsunul kolaudaci o dva měsíce. Teď doporučuju každému — začít tímto průvodcem hned na začátku."</p>
+        <div class="rev-author">
+          <div class="rev-avatar">T</div>
+          <div>
+            <div class="rev-name">Tomáš N.</div>
+            <div class="rev-loc">Plzeňský kraj</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="sec-inner">
+    <div class="sec-label">Časté otázky</div>
+    <h2 class="sec-title">Co stavebníci<br><em>nejčastěji řeší</em></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="tFaq(this)">
+          Musím geodeta sehnat sám nebo mi s tím pomůžete?
+          <svg class="faq-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-in">Po zapojení do průvodce se vám ozveme a projdeme vaši situaci. Poradíme přesně co potřebujete pro vaši fázi stavby, připravíme cenovou nabídku a domluvíme termín. Nemusíte nic sami dohledávat.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="tFaq(this)">
+          Kolik mě geodet bude stát celkem za celou stavbu?
+          <svg class="faq-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-in">Pro běžný rodinný dům počítejte celkově s 25 000 – 55 000 Kč za všechny geodetické práce od zaměření pozemku po geometrický plán. Přesnou nabídku dostanete po konzultaci — závisí na velikosti parcely, složitosti terénu a lokalitě.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="tFaq(this)">
+          Může to zařídit stavební firma místo mě?
+          <svg class="faq-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-in">Některé stavební firmy geodeta zajistí v rámci stavby — ale ne vždy. A i když ho zajistí, jako investor byste měli vědět co a proč se dělá. Průvodce vám dá přehled aby vás nikdo nemohl překvapit nebo vynechat důležitý krok.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="tFaq(this)">
+          Co je geometrický plán a opravdu ho potřebuji?
+          <svg class="faq-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-in">Geometrický plán je úřední dokument vyhotovený oprávněným zeměměřickým inženýrem, který zachycuje skutečný stav nemovitosti v terénu. Bez něj nelze provést zápis novostavby do katastru nemovitostí — a bez zápisu do katastru nezkolaudujete. Je to povinnost, ne volba.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="tFaq(this)">
+          Mám projekt — potřebuji ještě zaměřovat pozemek?
+          <svg class="faq-chev" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-in">Záleží na tom, s čím projektant pracoval. Pokud projekt vznikl pouze na základě katastrální mapy bez přesného zaměření terénu, může docházet k odchylkám. Před zahájením výkopů doporučujeme ověřit, zda projekt odpovídá skutečnosti na místě.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-section">
+  <div class="final-inner">
+    <div class="final-eyebrow">Udělejte to teď</div>
+    <h2>Zapojte se do průvodce.<br><em>Je to zdarma.</em></h2>
+    <p>Řeknete nám kde ve stavbě jste a my vám přesně řekneme co teď potřebujete řešit, co vás čeká dál a za kolik. Žádné překvapení na poslední chvíli.</p>
+    <a href="#" onclick="document.querySelector('.form-card').scrollIntoView({behavior:'smooth'});return false;" class="btn-final">
+      Chci průvodce a konzultaci zdarma
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <div class="final-micros">
+      <div class="final-micro">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        Zdarma
+      </div>
+      <div class="final-micro">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        Bez závazků
+      </div>
+      <div class="final-micro">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        Odpověď do 24h
+      </div>
+      <div class="final-micro">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+        Úředně oprávněný zeměměřič ČÚZK
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-in">
+    <div class="footer-brand">VAŠE FIRMA</div>
+    <div class="footer-info">
+      Úředně oprávněný zeměměřický inženýr · ČÚZK evidenční č. XXXXX<br>
+      IČ: XXXXXXXX · <a href="#">GDPR</a> · <a href="#">Zásady cookies</a>
+    </div>
+    <div class="footer-info">© 2026</div>
+  </div>
+</footer>
+
+<script>
+function tFaq(btn){
+  const item=btn.closest('.faq-item');
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+</script>
+</body>
+</html>
